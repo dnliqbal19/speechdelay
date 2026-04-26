@@ -153,34 +153,7 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState<Section>("home");
 
   const [selectedMood, setSelectedMood] = useState("Happy");
-  function buildAIReply(userText: string, scenario: Scenario, score: number) {
-
-  if (selectedMood === "Sad") {
-    return "It's okay to feel sad. I'm here with you 💙";
-  }
-
-  if (selectedMood === "Nervous") {
-    return "Don't worry. Take a deep breath. You can do it 😊";
-  }
-
-  if (selectedMood === "Happy") {
-    return "Great energy! Let's keep going! 🎉";
-  }
-
-  if (!userText.trim()) {
-    return "I could not hear you clearly. Try again slowly.";
-  }
-
-  if (score >= 80) {
-    return "Amazing work! That was very clear!";
-  }
-
-  if (score >= 50) {
-    return `Good job. Try saying: ${scenario.suggestedReply}`;
-  }
-
-  return `Let's try again: ${scenario.suggestedReply}`;
-}
+  
   const [selectedScenario, setSelectedScenario] = useState<Scenario>(scenarios[0]);
   const [messages, setMessages] = useState<Message[]>([
     { id: 1, sender: "ai", text: scenarios[0].prompt },
